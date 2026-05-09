@@ -1,0 +1,80 @@
+<div class="login-page">
+  <span class="shape shape-one"></span>
+  <span class="shape shape-two"></span>
+  <span class="shape shape-three"></span>
+
+  <section class="login-hero">
+    <div class="brand-orb">
+      <span></span>
+    </div>
+    <p class="eyebrow">Employee Management System</p>
+    <h1>Operate your workforce from a calmer control plane.</h1>
+    <div class="hero-cards">
+      <article>
+        <strong>Realtime directory</strong>
+        <span>Search, filter, edit, and audit employee records with a polished workflow.</span>
+      </article>
+      <article>
+        <strong>API ready</strong>
+        <span>Connected to your existing service layer without changing business logic.</span>
+      </article>
+    </div>
+  </section>
+
+  <mat-card class="login-card">
+    <mat-card-content>
+      <div class="card-heading">
+        <p>Welcome back</p>
+        <h2>Sign in</h2>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline">
+          <mat-label>Username</mat-label>
+          <input matInput formControlName="username" autocomplete="username" />
+          <mat-error *ngIf="loginForm.get('username')?.hasError('required')">
+            Username is required
+          </mat-error>
+          <mat-error *ngIf="loginForm.get('username')?.hasError('minlength')">
+            Username must be at least 3 characters
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Password</mat-label>
+          <input
+            matInput
+            [type]="hidePassword ? 'password' : 'text'"
+            formControlName="password"
+            autocomplete="current-password"
+          />
+          <button
+            mat-icon-button
+            matSuffix
+            (click)="togglePasswordVisibility()"
+            type="button"
+            matTooltip="Toggle password"
+          >
+            {{ hidePassword ? 'Show' : 'Hide' }}
+          </button>
+          <mat-error *ngIf="loginForm.get('password')?.hasError('required')">
+            Password is required
+          </mat-error>
+          <mat-error *ngIf="loginForm.get('password')?.hasError('minlength')">
+            Password must be at least 6 characters
+          </mat-error>
+        </mat-form-field>
+
+        <button
+          mat-raised-button
+          color="primary"
+          class="login-button"
+          [disabled]="loading"
+        >
+          <span *ngIf="!loading">Enter dashboard</span>
+          <mat-spinner *ngIf="loading" diameter="22"></mat-spinner>
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

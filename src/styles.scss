@@ -1,1 +1,286 @@
-/* You can add global styles to this file, and also import other style files */
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+:root {
+  --bg: #F8FAFC;
+  --bg-soft: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-strong: #FFFFFF;
+  --surface-soft: #F8FAFC;
+  --glass: rgba(255, 255, 255, 0.86);
+  --glass-dark: rgba(15, 23, 42, 0.92);
+  --text: #111827;
+  --text-inverse: #FFFFFF;
+  --muted: #6B7280;
+  --primary: #0F172A;
+  --primary-dark: #0F172A;
+  --accent: #14B8A6;
+  --accent-2: #14B8A6;
+  --danger: #0F172A;
+  --warning: #14B8A6;
+  --success: #14B8A6;
+  --border: rgba(15, 23, 42, 0.12);
+  --border-strong: rgba(20, 184, 166, 0.32);
+  --header-gradient: linear-gradient(135deg, #0F172A 0%, #14B8A6 100%);
+  --accent-soft: rgba(20, 184, 166, 0.1);
+  --navy-soft: rgba(15, 23, 42, 0.08);
+  --shadow: 0 28px 80px rgba(15, 23, 42, 0.18);
+  --shadow-soft: 0 18px 48px rgba(15, 23, 42, 0.1);
+  --shadow-glow: 0 22px 70px rgba(20, 184, 166, 0.22);
+  --radius: 20px;
+  --radius-lg: 24px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+  color: var(--text);
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  font-family: Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  opacity: 0.42;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, #111827, transparent 76%);
+}
+
+app-root {
+  display: block;
+  min-height: 100%;
+}
+
+.container {
+  width: min(1240px, calc(100% - 44px));
+  margin: 0 auto;
+  padding: 34px 0;
+
+  @media (max-width: 640px) {
+    width: min(100% - 24px, 1240px);
+    padding: 22px 0;
+  }
+}
+
+.mat-mdc-form-field {
+  width: 100%;
+}
+
+.mat-mdc-card {
+  border-radius: var(--radius) !important;
+  background: var(--surface-strong) !important;
+  backdrop-filter: blur(22px);
+}
+
+.mat-mdc-raised-button,
+.mat-mdc-unelevated-button {
+  border-radius: 14px !important;
+  color: #FFFFFF !important;
+  background: var(--accent) !important;
+  box-shadow: var(--shadow-glow) !important;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), filter 0.25s var(--ease);
+}
+
+.mat-mdc-raised-button:hover,
+.mat-mdc-unelevated-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(0.92);
+  box-shadow: 0 30px 90px rgba(20, 184, 166, 0.3) !important;
+}
+
+.mat-mdc-raised-button:active,
+.mat-mdc-unelevated-button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.mat-mdc-outlined-button,
+.mat-mdc-button,
+.mat-mdc-icon-button {
+  border-radius: 14px !important;
+  transition: transform 0.25s var(--ease), background 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.mat-mdc-form-field-focus-overlay {
+  background: transparent !important;
+}
+
+.mdc-text-field--outlined {
+  --mdc-outlined-text-field-container-shape: 16px;
+  background: rgba(255, 255, 255, 0.74) !important;
+  backdrop-filter: blur(14px);
+}
+
+.mat-mdc-form-field.mat-focused .mdc-notched-outline__leading,
+.mat-mdc-form-field.mat-focused .mdc-notched-outline__notch,
+.mat-mdc-form-field.mat-focused .mdc-notched-outline__trailing {
+  border-color: rgba(20, 184, 166, 0.9) !important;
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.12);
+}
+
+.mat-mdc-select-panel {
+  border: 1px solid var(--border) !important;
+  border-radius: 18px !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  box-shadow: var(--shadow) !important;
+  backdrop-filter: blur(20px);
+}
+
+.mat-mdc-snack-bar-container {
+  --mdc-snackbar-container-shape: 16px;
+}
+
+button {
+  position: relative;
+  overflow: hidden;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+button::after {
+  content: '';
+  position: absolute;
+  inset: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+button:active::after {
+  width: 170%;
+  height: 170%;
+  opacity: 1;
+  transition: width 0.28s ease, height 0.28s ease, opacity 0.5s ease;
+}
+
+.premium-card {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(22px);
+}
+
+.skeleton {
+  overflow: hidden;
+  position: relative;
+  background: rgba(20, 184, 166, 0.08);
+}
+
+.skeleton::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.62), transparent);
+  animation: shimmer 1.5s infinite;
+}
+
+.no-data,
+.spinner-container {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
+.no-data {
+  min-height: 260px;
+  padding: 44px 20px;
+  font-size: 16px;
+  text-align: center;
+}
+
+.spinner-container {
+  padding: 52px;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slideFade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes softPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.035);
+  }
+}
+
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes drawLine {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes floatShape {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(10px, -14px, 0) scale(1.04);
+  }
+}

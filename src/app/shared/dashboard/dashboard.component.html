@@ -1,0 +1,154 @@
+<div class="container dashboard-page">
+  <section class="dashboard-hero">
+    <div>
+      <p class="eyebrow">Dashboard</p>
+      <h1>Welcome</h1>
+      <span>Premium analytics for people operations, payroll, and hiring momentum.</span>
+    </div>
+    <button mat-raised-button color="primary" (click)="addEmployee()">
+      Add Employee
+    </button>
+  </section>
+
+  <section class="stat-grid">
+    <mat-card class="stat-card">
+      <span class="stat-icon people-icon"></span>
+      <p>Total Employees</p>
+      <strong>{{ employees.length }}</strong>
+      <small>Active employee records</small>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <span class="stat-icon department-icon"></span>
+      <p>Departments</p>
+      <strong>{{ departmentCount }}</strong>
+      <small>Teams represented</small>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <span class="stat-icon trend-icon"></span>
+      <p>Latest Hiring Year</p>
+      <strong>{{ latestHiringYear }}</strong>
+      <small>Most recent joining date</small>
+    </mat-card>
+
+    <mat-card class="stat-card payroll-card">
+      <span class="stat-icon payroll-icon"></span>
+      <p>Total Payroll</p>
+      <strong>{{ totalPayroll | currency: 'INR' : 'symbol' : '1.0-0' }}</strong>
+      <div class="payroll-meter">
+        <span [style.width.%]="payrollMeterWidth"></span>
+      </div>
+    </mat-card>
+  </section>
+
+  <section class="dashboard-grid">
+    <mat-card class="chart-card department-card">
+      <div class="card-heading">
+        <div>
+          <h2>Employees by Department</h2>
+          <p>Distribution across teams</p>
+        </div>
+      </div>
+
+      <div class="pie-layout">
+        <div class="chart-shell donut-shell">
+          <canvas #departmentChartCanvas aria-label="Employees by department chart"></canvas>
+        </div>
+
+        <div class="chart-legend" *ngIf="departmentChartItems.length; else noChartData" aria-label="Department legend">
+          <div *ngFor="let item of departmentChartItems">
+            <span class="legend-dot" [style.background]="item.color"></span>
+            <div class="legend-copy">
+              <strong>{{ item.department }}</strong>
+              <small>{{ item.count }} employees</small>
+            </div>
+            <em>{{ item.percent }}%</em>
+          </div>
+        </div>
+      </div>
+    </mat-card>
+
+    <mat-card class="chart-card">
+      <div class="card-heading">
+        <div>
+          <h2>Hiring Trend</h2>
+          <p>Employees hired by year</p>
+        </div>
+      </div>
+
+      <div class="line-chart">
+        <div class="chart-shell trend-shell" [style.width.px]="hiringTrendWidth">
+          <canvas #hiringTrendCanvas aria-label="Hiring trend chart"></canvas>
+        </div>
+        <ng-container *ngIf="!hiringTrendItems.length">
+          <ng-container *ngTemplateOutlet="noChartData"></ng-container>
+        </ng-container>
+      </div>
+    </mat-card>
+
+    <mat-card class="summary-card">
+      <div class="card-heading">
+        <div>
+          <h2>Payroll Summary</h2>
+          <p>Compensation overview</p>
+        </div>
+      </div>
+
+      <div class="payroll-visual">
+        <span [style.width.%]="payrollMeterWidth"></span>
+      </div>
+
+      <div class="payroll-summary">
+        <div>
+          <span>Total Payroll</span>
+          <strong>{{ totalPayroll | currency: 'INR' : 'symbol' : '1.0-0' }}</strong>
+        </div>
+        <div>
+          <span>Average Salary</span>
+          <strong>{{ averageSalary | currency: 'INR' : 'symbol' : '1.0-0' }}</strong>
+        </div>
+        <div>
+          <span>Top Salary</span>
+          <strong>{{ highestSalary | currency: 'INR' : 'symbol' : '1.0-0' }}</strong>
+        </div>
+      </div>
+    </mat-card>
+
+    <mat-card class="activity-card">
+      <div class="card-heading">
+        <div>
+          <h2>Recent Activity</h2>
+          <p>Latest employee actions</p>
+        </div>
+        <button mat-stroked-button color="primary" (click)="viewEmployees()">
+          Manage
+        </button>
+      </div>
+
+      <div class="activity-list" *ngIf="activityItems.length; else emptyActivity">
+        <article *ngFor="let item of activityItems">
+          <span>{{ item.tag }}</span>
+          <div>
+            <strong>{{ item.title }}</strong>
+            <small>{{ item.description }}</small>
+          </div>
+        </article>
+      </div>
+    </mat-card>
+  </section>
+
+  <ng-template #noChartData>
+    <div class="empty-card">
+      <strong>No chart data</strong>
+      <span>Add employees to generate analytics.</span>
+    </div>
+  </ng-template>
+
+  <ng-template #emptyActivity>
+    <div class="empty-card">
+      <strong>No recent activity</strong>
+      <span>Employee changes will appear here.</span>
+    </div>
+  </ng-template>
+</div>

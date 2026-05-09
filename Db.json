@@ -1,0 +1,59 @@
+{
+  "employees": [
+    {
+      "id": 1,
+      "firstName": "John",
+      "lastName": "Doe",
+      "email": "john.doe@example.com",
+      "phone": "+91 98765 43210",
+      "position": "Senior Developer",
+      "department": "IT",
+      "salary": 85000,
+      "hireDate": "2020-01-15"
+    },
+    {
+      "id": 2,
+      "firstName": "Jane",
+      "lastName": "Smith",
+      "email": "jane.smith@example.com",
+      "phone": "+91 98765 43211",
+      "position": "Product Manager",
+      "department": "Marketing",
+      "salary": 75000,
+      "hireDate": "2019-06-20"
+    },
+    {
+      "id": 3,
+      "firstName": "Bob",
+      "lastName": "Johnson",
+      "email": "bob.johnson@example.com",
+      "phone": "+91 98765 43212",
+      "position": "HR Manager",
+      "department": "HR",
+      "salary": 65000,
+      "hireDate": "2018-03-10"
+    },
+    {
+      "id": 4,
+      "firstName": "Alice",
+      "lastName": "Williams",
+      "email": "alice.williams@example.com",
+      "phone": "+91 98765 43213",
+      "position": "Financial Analyst",
+      "department": "Finance",
+      "salary": 72000,
+      "hireDate": "2021-02-01"
+    },
+    {
+      "id": 5,
+      "firstName": "Charlie",
+      "lastName": "Brown",
+      "email": "charlie.brown@example.com",
+      "phone": "+91 98765 43214",
+      "position": "Sales Executive",
+      "department": "Sales",
+      "salary": 68000,
+      "hireDate": "2020-11-15"
+    }
+  ]
+}
